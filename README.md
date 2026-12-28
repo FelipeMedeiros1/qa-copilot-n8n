@@ -11,7 +11,7 @@ O QA Copilot recebe uma pergunta pelo chat do n8n, consulta uma base de conhecim
 - Chat público pelo node `When chat message received`.
 - Enriquecimento de contexto com dados do Google Sheets.
 - Router LLM para classificar a intenção da pergunta.
-- Agentes especializados para QA funcional, API, requisitos, segurança, performance, automação e dúvidas gerais.
+- Agentes especializados para QA funcional, API, requisitos, segurança, performance, automação, relatórios de qualidade e dúvidas gerais.
 - Memória de conversa por sessão.
 - Modelo OpenAI configurado como `gpt-5-mini`.
 
@@ -25,7 +25,8 @@ O QA Copilot recebe uma pergunta pelo chat do n8n, consulta uma base de conhecim
 | `security-qa` | Security QA | LGPD, OWASP, autenticação, autorização, vulnerabilidades, logs e auditoria. |
 | `performance-qa` | Performance QA | Testes de carga, stress, spike, volume, resiliência, K6 e JMeter. |
 | `general-qa` | General QA | Perguntas gerais sobre qualidade, estratégia de testes e boas práticas. |
-| `Automation Architect` | Automation Architect | Arquitetura de automação, padrões, stack, CI/CD e organização de projetos de teste. |
+| `automation-architect` | Automation Architect | Arquitetura de automação, padrões, stack, CI/CD e organização de projetos de teste. |
+| `quality-insights` | Quality Insights | Resultados de testes, tendências, relatórios e análise de pipelines flaky. |
 
 ## Estrutura do repositório
 
@@ -209,3 +210,15 @@ Sugestões de automações úteis:
 
 - [workflows/qa-copilot.json](workflows/qa-copilot.json): workflow importável no n8n.
 - [data/qa-knowledge-base.csv](data/qa-knowledge-base.csv): base de conhecimento local de referência.
+
+## Quality Insights: relatórios e pipelines flaky
+
+O workflow inclui um oitavo especialista, `Quality Insights` (intenção `quality-insights`).
+Ele interpreta evidências sanitizadas de execução: totais, taxa de sucesso, tendências
+comparáveis, candidatos a flakiness, hipóteses de causa e recomendações. A intenção
+`automation-architect` agora está alinhada ao Switch; respostas do router fora da
+lista permitida caem em `general-qa`.
+
+Veja [o contrato de evidências e os exemplos de validação](docs/quality-insights.md).
+O agente não busca pipelines nem envia e-mails ou arquivos automaticamente. Valide a
+importação e as credenciais no n8n antes de ativar; não envie dados de clientes ao chat público.
